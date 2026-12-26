@@ -1,0 +1,15 @@
+# Runs Dues45 with PostgreSQL, the database from the pitch deck:  docker compose up --build
+services:
+  db:
+    image: postgres:17
+    environment: { POSTGRES_USER: dues45, POSTGRES_PASSWORD: dues45, POSTGRES_DB: dues45 }
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U dues45"], interval: 3s, retries: 20 }
+  app:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://dues45:dues45@db:5432/dues45
+    volumes: ["model:/app/backend/storage"]
+    depends_on: { db: { condition: service_healthy } }
+volumes: { db: {}, model: {} }

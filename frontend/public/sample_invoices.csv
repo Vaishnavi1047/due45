@@ -1,0 +1,6 @@
+Voucher No.,Date,Particulars,GSTIN/UIN,Gross Total,Credit Days,Industry
+SPW-9001,24-12-2026,Sharma Textiles,09DEMFX0000X1Z5,"64,900.00",45,Textiles
+SPW-9002,20-12-2026,Gupta Traders,09DEMFX0002X1Z3,"28,320.00",30,Textiles
+SPW-9003,15-12-2026,New Horizon Snacks,09DEMCX9001X1ZS,"1,18,000.00",,Food
+SPW-9004,18-12-2026,Typing Mistake Stores,09DEMFX9002X1ZZ,"11,800.00",30,Food
+SPW-9005,22-12-2026,Rao & Sons,09DEMFX0001X1Z4,-500,30,Food
