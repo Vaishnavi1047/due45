@@ -54,10 +54,11 @@ def reset(db):
         company = bool(rng.random() < 0.4) and i >= 3
         # "DEMO..." is not a real PAN, so these GSTINs belong to nobody
         first14 = f"09DEM{'C' if company else 'F'}X{i:04d}X1Z"
-        buyer = Buyer(id=i + 1, name=name, gstin=first14 + gstin_check_char(first14), industry=INDUSTRIES[industry_no],
+        buyer = Buyer(name=name, gstin=first14 + gstin_check_char(first14), industry=INDUSTRIES[industry_no],
                       is_company=company, phone=f"+91 00000 {i:05d}", email=f"accounts{i + 1}@example.com",
                       language="hi" if rng.random() < 0.4 else "en")
         db.add(buyer)
+        db.flush()
         stress, by_month = 0.0, {}
         for m in months:                                  # stress drifts slowly from month to month
             stress = 0.85 * stress + float(rng.normal(0, 0.55))
@@ -65,7 +66,7 @@ def reset(db):
             due = (m + timedelta(days=32)).replace(day=20)
             late = max(0, round(float(rng.normal(-3 + 0.16 * habit + 7 * stress, 4))))
             if due <= now:
-                db.add(GstFiling(buyer_id=i + 1, due_on=due, days_late=late))
+                db.add(GstFiling(buyer_id=buyer.id, due_on=due, days_late=late))
         all_buyers.append((buyer, habit, by_month, float(rng.lognormal(10.35, 0.5)), rng.random() < 0.65,
                            int(rng.choice([30, 45, 45, 60])), FIRST_DAY if i < 37 else now - timedelta(days=20 + i)))
     db.flush()

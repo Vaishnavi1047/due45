@@ -49,6 +49,18 @@ def test_import_rejects_a_file_without_needed_columns(client):
     assert upload(client, "a,b\n1,2\n").status_code == 400
 
 
+def test_import_can_add_a_new_buyer_after_demo_seed(client):
+    response = upload(
+        client,
+        "invoice_no,date,buyer,gstin,amount\n"
+        "NEW-BUYER-1,2026-12-20,New Horizon Snacks,09DEMCX9001X1ZS,118000\n",
+    )
+    assert response.status_code == 200, response.text
+    assert response.json()["added"] == 1
+    invoices = client.get("/api/invoices?status=open&search=NEW-BUYER-1").json()["rows"]
+    assert len(invoices) == 1 and invoices[0]["risk"] is not None
+
+
 def test_riskier_bills_are_warned_earlier():
     bill = lambda risk: SimpleNamespace(risk=risk, accepted_on=date(2026, 1, 1), deadline=date(2026, 2, 15))
     when = lambda risk: {s["step"]: s["on"] for s in plan(bill(risk))}
