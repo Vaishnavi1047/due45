@@ -18,7 +18,7 @@ from .database import (Action, Base, Buyer, DemoFuture, GstFiling, Invoice, Sett
 from .features import DIWALI
 from .legal import payment_deadline
 from .step1_ingest import gstin_check_char
-from .step2_predict import score_invoices, train
+from .step2_predict import MODEL_FILE, REPORT_FILE, score_invoices, train
 from .step3_escalate import plan, run_daily
 from .step4_collect import mark_paid
 
@@ -101,7 +101,9 @@ def reset(db):
     db.commit()
 
     # A dispute that is over doesn't matter any more, but open ones pause the follow-ups.
-    train(db, now)
+    # The bundled model matches the deterministic demo data; retrain only when it is unavailable.
+    if not MODEL_FILE.exists() or not REPORT_FILE.exists():
+        train(db, now)
     recent = select(Invoice.id).where(Invoice.accepted_on >= now - timedelta(days=300))
     score_invoices(db, list(db.scalars(recent)))
     _old_followups(db, now)

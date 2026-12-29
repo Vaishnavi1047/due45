@@ -1,0 +1,84 @@
+{
+  "a": 1.0895406488874826,
+  "b": -0.0035631575692283684,
+  "trained_on": "2026-12-26",
+  "rows": {
+    "train": 1593,
+    "calibrate": 315,
+    "test": 513
+  },
+  "test_period": [
+    "2026-05-21",
+    "2026-11-10"
+  ],
+  "late_share": 0.587,
+  "auc": 0.887,
+  "pr_auc": 0.905,
+  "brier": 0.132,
+  "simple_rule": {
+    "auc": 0.869,
+    "pr_auc": 0.902,
+    "brier": 0.145
+  },
+  "calibration": [
+    {
+      "predicted": 0.097,
+      "actual": 0.071,
+      "count": 113
+    },
+    {
+      "predicted": 0.289,
+      "actual": 0.367,
+      "count": 60
+    },
+    {
+      "predicted": 0.514,
+      "actual": 0.54,
+      "count": 63
+    },
+    {
+      "predicted": 0.722,
+      "actual": 0.709,
+      "count": 79
+    },
+    {
+      "predicted": 0.935,
+      "actual": 0.914,
+      "count": 198
+    }
+  ],
+  "importance": [
+    {
+      "feature": "Other overdue bills",
+      "value": 0.613
+    },
+    {
+      "feature": "Last 3 payments",
+      "value": 0.603
+    },
+    {
+      "feature": "Average days late",
+      "value": 0.368
+    },
+    {
+      "feature": "Past late rate",
+      "value": 0.316
+    },
+    {
+      "feature": "Festival timing",
+      "value": 0.268
+    },
+    {
+      "feature": "Order size vs usual",
+      "value": 0.235
+    },
+    {
+      "feature": "Length of history",
+      "value": 0.154
+    },
+    {
+      "feature": "Late GST returns",
+      "value": 0.136
+    }
+  ]
+}

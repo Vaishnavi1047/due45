@@ -82,7 +82,7 @@ The aim is to make timely payment more attractive while keeping escalation expla
 3. Wait for `Application startup complete`, then open [http://localhost:8000](http://localhost:8000).
 4. Stop the app with **Ctrl+C** in the terminal.
 
-The script creates `backend/.venv` and installs the Python dependencies. On first startup, the app creates the demo database, generates demo data, and trains the model; allow extra time for this initial setup.
+The script creates `backend/.venv` and installs the Python dependencies. On first startup, the app creates the demo database and generates demo data. The demo model is bundled so startup and demo resets do not need to retrain it.
 
 ### macOS or Linux
 
