@@ -8,6 +8,10 @@ Dues45 helps Indian micro and small businesses manage delayed invoice payments. 
 **Event:** Build to Lead Challenge 2026-27  
 **Track:** Fintech & Digital Payments
 
+## Demo video
+
+[![Watch the Dues45 teaser](teaser-poster.jpg)](teaser%20video.mp4)
+
 ## The problem
 
 Small businesses often wait well beyond agreed payment terms to receive money for goods or services already delivered. Delays tie up working capital, increase borrowing needs, and leave owners spending time chasing payments. Generic reminders can be easy for buyers to ignore when paying late has no visible immediate cost.
