@@ -1,6 +1,5 @@
 backend/.venv
 backend/storage/*
-!backend/storage/late_payment_model.txt
 !backend/storage/model_report.json
 frontend/node_modules
 **/__pycache__
